@@ -45,7 +45,7 @@ done
 # Engine
 envsubst '${pathEngineModel}' < "${pathEngineModel}preset_local_${DEVICE}.ini.template" > "${pathEngineModel}preset.ini"
 
-"${PATH_ROOT}llamaCpp/bin/llama-server" \
+"${PATH_ROOT}llama_cpp/bin/llama-server" \
 --host "${urlEngineHost}" \
 --port "${urlEnginePort}" \
 --ssl-key-file "${MS_AI_PATH_CERTIFICATE_KEY}" \
@@ -53,9 +53,9 @@ envsubst '${pathEngineModel}' < "${pathEngineModel}preset_local_${DEVICE}.ini.te
 --models-max 1 \
 --no-webui \
 --threads $(( $(nproc) / 2 )) \
---models-preset "${pathEngineModel}preset.ini" >> "${PATH_ROOT}${MS_AI_PATH_LOG}llamaCpp.log" 2>&1 &
+--models-preset "${pathEngineModel}preset.ini" >> "${PATH_ROOT}${MS_AI_PATH_LOG}llama_cpp.log" 2>&1 &
 
-tail -f "${PATH_ROOT}${MS_AI_PATH_LOG}llamaCpp.log" > "/dev/null" 2>&1 &
+tail -f "${PATH_ROOT}${MS_AI_PATH_LOG}llama_cpp.log" > "/dev/null" 2>&1 &
 
 until curl -fsSL --cacert "${MS_AI_PATH_CERTIFICATE_PEM}" "${MS_AI_URL_ENGINE}/health" > "/dev/null" 2>&1
 do

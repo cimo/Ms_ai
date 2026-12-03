@@ -39,10 +39,10 @@ certificate/**
 dist
 file/input/*
 !file/input/.gitkeep
-llamaCpp/model/*
-!llamaCpp/model/.gitkeep
-!llamaCpp/model/preset_local_cpu.ini.template
-!llamaCpp/model/preset_local_gpu.ini.template
+llama_cpp/model/*
+!llama_cpp/model/.gitkeep
+!llama_cpp/model/preset_local_cpu.ini.template
+!llama_cpp/model/preset_local_gpu.ini.template
 log/*
 !log/.gitkeep
 node_modules
