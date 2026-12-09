@@ -68,7 +68,7 @@ export default class OpenAi {
         const session = this.sessionObject[mcpSessionId];
 
         return new Promise((resolve) => {
-            Fs.mkdir(codexHome, { recursive: true }, (error) => {
+            Fs.mkdir(helperSrc.checkPathResolve(codexHome), { recursive: true }, (error) => {
                 if (error) {
                     helperSrc.writeLog("OpenAi.ts - authentication - Error", error.message);
 
@@ -159,7 +159,7 @@ export default class OpenAi {
         const codexHome = `${helperSrc.PATH_ROOT}${helperSrc.PATH_FILE}input/${mcpSessionId}/codex`;
 
         return new Promise((resolve) => {
-            Fs.mkdir(codexHome, { recursive: true }, (error) => {
+            Fs.mkdir(helperSrc.checkPathResolve(codexHome), { recursive: true }, (error) => {
                 if (error) {
                     helperSrc.writeLog("OpenAi.ts - checkLogin - Error", error.message);
 
